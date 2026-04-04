@@ -4,7 +4,7 @@
 
 ---
 
-## 📸 Screenshots
+## 
 
 ><img width="1919" height="906" alt="image" src="https://github.com/user-attachments/assets/9574288d-61b4-41a7-9d46-2055aaca363a" />
 
