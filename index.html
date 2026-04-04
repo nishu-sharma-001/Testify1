@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testify — Online Quiz Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-brand">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Testify</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <!-- Populated by JS -->
+    </div>
+</nav>
+
+<!-- ===== PAGES ===== -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🎯 Test Your Knowledge</div>
+            <h1 class="hero-title">Challenge Your Mind<br><span class="accent">Every Day</span></h1>
+            <p class="hero-sub">Thousands of questions across multiple categories. Track your progress, beat your scores, and become a quiz champion.</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="showPage('page-register')">Get Started Free</button>
+                <button class="btn-ghost" onclick="showPage('page-login')">Sign In</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="float-card card-1">
+                <div class="card-icon">🧪</div>
+                <div class="card-text">Science</div>
+                <div class="card-count">10 Questions</div>
+            </div>
+            <div class="float-card card-2">
+                <div class="card-icon">🌍</div>
+                <div class="card-text">Geography</div>
+                <div class="card-count">10 Questions</div>
+            </div>
+            <div class="float-card card-3">
+                <div class="card-icon">➗</div>
+                <div class="card-text">Mathematics</div>
+                <div class="card-count">10 Questions</div>
+            </div>
+            <div class="score-badge">
+                <span class="score-num">95%</span>
+                <span class="score-label">Top Score</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="page" id="page-login">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-icon">👤</span>
+                <h2>Welcome Back</h2>
+                <p>Sign in to continue your quiz journey</p>
+            </div>
+            <div class="form-group">
+                <label>Username or Email</label>
+                <input type="text" id="loginUsername" placeholder="Enter username or email" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" class="form-input">
+            </div>
+            <div id="loginError" class="alert alert-error hidden"></div>
+            <button class="btn-primary full-width" onclick="login()">Sign In</button>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="showPage('page-register')">Register here</a>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div class="page" id="page-register">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-icon">✨</span>
+                <h2>Create Account</h2>
+                <p>Join thousands of quiz enthusiasts</p>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="regUsername" placeholder="Choose a username" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Enter your email" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Min. 6 characters" class="form-input">
+            </div>
+            <div id="registerMsg" class="alert hidden"></div>
+            <button class="btn-primary full-width" onclick="register()">Create Account</button>
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="showPage('page-login')">Sign in</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div class="page" id="page-user-dashboard">
+    <div class="dashboard">
+        <div class="dash-header">
+            <div>
+                <h2>Hello, <span id="userGreeting">User</span> 👋</h2>
+                <p>Ready for a challenge today?</p>
+            </div>
+            <div class="dash-stats" id="userStats">
+                <!-- stats filled by JS -->
+            </div>
+        </div>
+        <h3 class="section-title">Choose a Category</h3>
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div class="page" id="page-quiz">
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-info">
+                <span id="quizCategoryName">Category</span>
+                <span class="quiz-divider">|</span>
+                <span id="quizProgress">Question 1 of 10</span>
+            </div>
+            <div class="quiz-timer" id="quizTimer">⏱ 00:00</div>
+        </div>
+        <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="question-card">
+            <div class="question-number" id="questionNumber">Q1</div>
+            <div class="question-text" id="questionText">Loading question...</div>
+            <div class="options-grid" id="optionsGrid">
+                <!-- Options filled by JS -->
+            </div>
+        </div>
+        <div class="quiz-nav">
+            <button class="btn-ghost" id="prevBtn" onclick="prevQuestion()" disabled>← Previous</button>
+            <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        </div>
+    </div>
+</div>
+
+<!-- QUIZ RESULT PAGE -->
+<div class="page" id="page-quiz-result">
+    <div class="result-container">
+        <div class="result-card">
+            <div class="result-icon" id="resultIcon">🏆</div>
+            <h2 id="resultTitle">Quiz Complete!</h2>
+            <div class="score-circle">
+                <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="var(--surface)" stroke-width="12"/>
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="var(--accent)" stroke-width="12"
+                        stroke-dasharray="339.3" stroke-dashoffset="339.3" id="scoreCircle"
+                        stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="score-text">
+                    <span class="score-pct" id="resultScore">0%</span>
+                    <span class="score-lbl">Score</span>
+                </div>
+            </div>
+            <div class="result-stats">
+                <div class="rstat">
+                    <span class="rstat-value" id="resultCorrect">0</span>
+                    <span class="rstat-label">Correct</span>
+                </div>
+                <div class="rstat">
+                    <span class="rstat-value" id="resultWrong">0</span>
+                    <span class="rstat-label">Wrong</span>
+                </div>
+                <div class="rstat">
+                    <span class="rstat-value" id="resultTime">0s</span>
+                    <span class="rstat-label">Time</span>
+                </div>
+            </div>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-actions">
+                <button class="btn-primary" onclick="showPage('page-user-dashboard')">Back to Dashboard</button>
+                <button class="btn-ghost" onclick="showPage('page-my-results')">View History</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MY RESULTS PAGE -->
+<div class="page" id="page-my-results">
+    <div class="dashboard">
+        <div class="dash-header">
+            <div>
+                <h2>My Results 📊</h2>
+                <p>Your quiz history and performance</p>
+            </div>
+        </div>
+        <div class="results-table-wrap">
+            <table class="results-table" id="myResultsTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Category</th>
+                        <th>Score</th>
+                        <th>Correct</th>
+                        <th>Total</th>
+                        <th>Time</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="myResultsBody">
+                    <tr><td colspan="7" class="loading-row">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="page" id="page-admin-dashboard">
+    <div class="dashboard">
+        <div class="dash-header">
+            <div>
+                <h2>Admin Panel 🛡️</h2>
+                <p>Manage quizzes and monitor performance</p>
+            </div>
+        </div>
+        <div class="admin-stats" id="adminStats">
+            <!-- filled by JS -->
+        </div>
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-questions')">📝 Questions</button>
+            <button class="tab-btn" onclick="switchTab('tab-add-question')">➕ Add Question</button>
+            <button class="tab-btn" onclick="switchTab('tab-results')">📊 All Results</button>
+        </div>
+
+        <!-- Tab: Questions List -->
+        <div class="tab-content active" id="tab-questions">
+            <div class="filter-row">
+                <select id="filterCategory" onchange="loadAdminQuestions()" class="form-input" style="width:auto">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="results-table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Question</th>
+                            <th>Category</th>
+                            <th>Difficulty</th>
+                            <th>Answer</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminQuestionsBody">
+                        <tr><td colspan="6" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Add Question -->
+        <div class="tab-content" id="tab-add-question">
+            <div class="add-form">
+                <h3>Add New Question</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="addCategory" class="form-input">
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select id="addDifficulty" class="form-input">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Question</label>
+                    <textarea id="addQuestion" class="form-input" rows="3" placeholder="Enter the question..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Option A</label>
+                        <input type="text" id="addOptA" class="form-input" placeholder="Option A">
+                    </div>
+                    <div class="form-group">
+                        <label>Option B</label>
+                        <input type="text" id="addOptB" class="form-input" placeholder="Option B">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Option C</label>
+                        <input type="text" id="addOptC" class="form-input" placeholder="Option C">
+                    </div>
+                    <div class="form-group">
+                        <label>Option D</label>
+                        <input type="text" id="addOptD" class="form-input" placeholder="Option D">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correct Answer</label>
+                    <select id="addCorrect" class="form-input">
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+                <div id="addQuestionMsg" class="alert hidden"></div>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <button class="btn-primary" onclick="addQuestion()">Add Question</button>
+                    <button class="btn-ghost" onclick="showAddCategoryForm()">+ New Category</button>
+                </div>
+                <div id="addCategoryForm" class="hidden" style="margin-top:20px;padding:16px;background:var(--surface);border-radius:12px">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category Name</label>
+                            <input type="text" id="newCatName" class="form-input" placeholder="Category name">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="newCatDesc" class="form-input" placeholder="Short description">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addCategory()">Add Category</button>
+                    <div id="addCatMsg" class="alert hidden" style="margin-top:8px"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: All Results -->
+        <div class="tab-content" id="tab-results">
+            <div class="results-table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Category</th>
+                            <th>Score</th>
+                            <th>Correct/Total</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allResultsBody">
+                        <tr><td colspan="7" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
