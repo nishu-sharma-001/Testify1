@@ -96,15 +96,6 @@ http://localhost/testify/
 
 ---
 
-## 🔐 Default Login Credentials
-
-| Role | Username | Password |
-|------|----------|----------|
-| Admin | admin | admin123 |
-
-> ⚠️ Change the admin password after first login!
-
----
 
 ## 📁 Project Structure
 
@@ -180,15 +171,6 @@ results     → id, user_id, category_id, total_questions, correct_answers, scor
 
 ## 👩‍💻 Author
 
-**Kritika**  
+**Kritika Rai**  
 📧 kritikarai9794@gmail.com
 
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-⭐ If you found this project helpful, please give it a star on GitHub!
