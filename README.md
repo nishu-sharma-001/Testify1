@@ -30,7 +30,7 @@
 - Set difficulty level (Easy / Medium / Hard)
 - Add new categories
 - Delete questions
-- View ALL users' quiz results
+- View ALL users quiz results
 
 ---
 
