@@ -51,7 +51,7 @@
 ### Prerequisites
 - [XAMPP](https://www.apachefriends.org/) (Apache + PHP)
 - [MySQL](https://dev.mysql.com/downloads/) (8.0+)
-- [MySQL Workbench](https://www.mysql.com/products/workbench/) _(optional)_
+- [MySQL Workbench](https://www.mysql.com/products/workbench/)
 
 ---
 
